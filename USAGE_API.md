@@ -5,32 +5,19 @@ separately in Cloudflare D1; they are not committed back to `netproisv.json`.
 This avoids giving the public endpoint permission to write repository files or
 trigger a deployment for every batch.
 
-## Configure D1
+## D1 setup
 
-Create a D1 database and apply the schema:
-
-```sh
-npx wrangler d1 create ivjsondata-usage
-```
-
-Add the returned database ID to `wrangler.toml`:
-
-```toml
-[[d1_databases]]
-binding = "USAGE_DB"
-database_name = "ivjsondata-usage"
-database_id = "<database-id-from-wrangler>"
-```
-
-Then apply the schema:
+The `USAGE_DB` binding is configured in `wrangler.toml` for the
+`ivjsondata-usage` database. Apply the schema and deploy:
 
 ```sh
-npx wrangler d1 execute ivjsondata-usage --remote --file=migrations/0001_usage_events.sql
+npx wrangler d1 migrations apply ivjsondata-usage --remote
+npx wrangler deploy
 ```
 
-Deploy again after adding the binding. Until the binding is configured, usage
-requests return HTTP 503; the existing configuration endpoint continues to
-work.
+Until the migration and deployment are complete, usage requests may return
+HTTP 503 or fail because the `usage_events` table is not present; the existing
+configuration endpoint continues to work.
 
 ## Submit a batch
 
