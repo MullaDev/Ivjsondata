@@ -1,3 +1,9 @@
 name = "ivjsondata"
 main = "worker.js"
 compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "USAGE_DB"
+database_name = "ivjsondata-usage"
+database_id = "6b914481-0948-4621-b14a-a9acf3bc837b"
+migrations_dir = "migrations"
